@@ -75,6 +75,35 @@ const PROJECTS = [
   },
 
   {
+    id: "outreach-planner",
+    show: true,
+    title: "Who lives here? A planning map for community outreach",
+    stat: { value: "480,000+", label: "buildings used to estimate who lives in any area you draw" },
+    summary: "A web app I built at Temple FIRM. Draw an area anywhere in Philadelphia to see its people, housing, crime and community organizations, then compare it with another.",
+    context: "Temple FIRM Space Management, 2026",
+    tools: ["Python", "JavaScript", "Leaflet", "Turf.js", "Census data"],
+    cardImage: "card-outreach.jpg",
+    images: [
+      { file: "outreach-compare.jpg", alt: "Web map comparing the Sharswood and Harrison Homes planning areas in North Philadelphia, with a table of their populations", caption: "Two planning areas in North Philadelphia, compared side by side." },
+      { file: "outreach-crime.jpg", alt: "Map of police service areas colored by change in reported crime from 2024 to 2025, with a chart of monthly crime", caption: "Change in reported crime from 2024 to 2025, by police service area." }
+    ],
+    links: [
+      { label: "Open the live map", url: "https://tufirm.github.io/philadelphia-community-outreach-planner/" },
+      { label: "View the code", url: "https://github.com/TUFIRM/philadelphia-community-outreach-planner" }
+    ],
+    question: "Outreach areas rarely follow census boundaries. How can staff see who lives in the exact area they want to serve?",
+    findings: "The app estimates population, age, race, income and housing for any shape, instead of whole census tracts. It also maps more than 1,000 community organizations, and crime by month since 2014.",
+    methods: [
+      "Matched city property records to building footprints, to estimate where homes are and which look vacant.",
+      "Spread each census tract’s people and households across its buildings, so the totals still match the census.",
+      "Kept private outreach lists off the site. Staff load them from their own computer, and they stay in the browser.",
+      "Automated the monthly data update, with checks that stop it from publishing if something looks wrong."
+    ],
+    data: "Census ACS 2020 to 2024, city property, building and vacancy records, police data, OpenStreetMap and IRS nonprofit records.",
+    limits: "The numbers for a drawn area are estimates, not a count of each building, and small areas are less certain. Some community organizations still need to be checked by hand."
+  },
+
+  {
     id: "heat-and-crime",
     show: true,
     title: "The hottest third of Philadelphia sees most of its reported crime",
